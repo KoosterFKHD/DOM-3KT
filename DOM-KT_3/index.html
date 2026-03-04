@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Каталог</title>
+    <style>
+        .container{
+            background-color: rgb(167, 0, 0);
+            width: 250px;
+            border-radius: 10px;
+            border: 2px solid black;
+            -webkit-text-fill-color: white;
+        }
+        ul {
+            list-style: none;
+            padding-left: 20px;
+            margin: 10px;
+            border-top: 200px;
+        }
+
+        li {
+            cursor: pointer;
+            margin: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Каталог</h2>
+<div class="container">
+    <ul id="catalog">
+        <li>Книги +
+            <ul hidden>
+                <li>Отечественные +
+                    <ul hidden>
+                        <li>Классика</li>
+                        <li>Современная</li>
+                    </ul>
+                </li>
+                <li>Зарубежные +
+                    <ul hidden>
+                        <li>Детективы</li>
+                        <li>Фантастика</li>
+                        <li>Исторические</li>
+                    </ul>
+                </li>
+            </ul>
+        </li>
+
+        <li>DVD +
+            <ul hidden>
+                <li>Отечественные +
+                    <ul hidden>
+                        <li>Детективы</li>
+                        <li>Фантастика</li>
+                        <li>Исторические</li>
+                    </ul>
+                </li>
+                <li>Зарубежные +
+                    <ul hidden>
+                        <li>Детективы</li>
+                        <li>Фантастика</li>
+                        <li>Исторические</li>
+                    </ul>
+                </li>
+            </ul>
+        </li>
+    </ul>
+</div>
+    <script>
+        document.getElementById('catalog').onclick = (e) => {
+            const li = e.target.closest('li')
+            if (!li) return
+
+            const sub = li.querySelector('ul')
+            catalog.onclick = (e) => {
+                const li = e.target.closest('li')
+                if (!li) return
+
+                const sub = li.querySelector('ul')
+
+                if (sub) {
+                    sub.hidden = !sub.hidden
+                    li.firstChild.textContent = li.firstChild.textContent.replace(sub.hidden ? '-' : '+', sub.hidden ? '+' : '-')
+                    e.stopPropagation()
+                } else {
+                    alert('Можно перейти по ссылке')
+                }
+            }
+        }
+
+    </script>
+</body>
+
+</html>
